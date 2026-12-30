@@ -1,0 +1,8 @@
+{
+  "appId": "com.finledger.app",
+  "appName": "FinLedger",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#071021"
+  }
+}

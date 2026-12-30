@@ -1,0 +1,80 @@
+name: Build FinLedger APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Capacitor & Dependencies
+        run: npm install
+
+      - name: Add Android Platform
+        run: npx cap add android
+
+      - name: Generate App Icon & Splash from Logo
+        run: |
+          SRC_LOGO=$(ls logo.png logo.jpg logo.jpeg *.png *.jpg *.jpeg 2>/dev/null | head -n 1 || true)
+          if [ -n "$SRC_LOGO" ]; then
+            mkdir -p assets
+            cp "$SRC_LOGO" assets/icon-only.png
+            cp "$SRC_LOGO" assets/splash.png
+            cp "$SRC_LOGO" assets/splash-dark.png
+            npx capacitor-assets generate --android \
+              --iconBackgroundColor '#071021' \
+              --iconBackgroundColorDark '#071021' \
+              --splashBackgroundColor '#071021' \
+              --splashBackgroundColorDark '#071021' || true
+          fi
+
+      - name: Sync Web Code to Android
+        run: npx cap sync android
+
+      - name: Build APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+        run: |
+          mkdir -p output
+          cd android
+          chmod +x gradlew
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            ./gradlew assembleRelease
+            BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -n 1)"
+            "$BUILD_TOOLS/zipalign" -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
+            "$BUILD_TOOLS/apksigner" sign --ks release.keystore \
+              --ks-pass "pass:$KEYSTORE_PASS" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --key-pass "pass:$KEY_PASS" \
+              --out ../output/FinLedger-Release.apk app-aligned.apk
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../output/FinLedger.apk
+          fi
+
+      - name: Upload FinLedger APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FinLedger-APK
+          path: output/*.apk

@@ -157,13 +157,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Balance Card (Finexa-inspired glowing frame in dark, sleek emerald in light) */
+    /* Hero Balance Card */
     .hero-frame {
       border-radius: 24px;
       padding: 2px;
       background: linear-gradient(180deg, var(--accent) 0%, rgba(0, 229, 153, 0.15) 65%, var(--border) 100%);
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero-top {
       background: linear-gradient(135deg, #00e599, #9ef75e);
@@ -213,18 +213,18 @@
     }
     .pill-rate.neg { background: rgba(255, 92, 119, 0.14); color: var(--danger); }
 
-    /* Swipeable Wallet Cards (Inspired by Light Dashboard cards) */
+    /* Wallet Cards */
     .cards-scroll {
       display: flex;
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .cards-scroll::-webkit-scrollbar { display: none; }
     .wallet-card {
-      min-width: 220px;
+      min-width: 170px;
       flex: 1;
       border-radius: 20px;
       padding: 16px;
@@ -246,7 +246,7 @@
       background: var(--surface);
       color: var(--text);
     }
-    .wc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .wc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .wc-badge {
       font-size: 11px;
       font-weight: 700;
@@ -257,6 +257,31 @@
     .wallet-card.cash .wc-badge { background: var(--surface-2); color: var(--text-soft); }
     .wc-amt { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
     .wc-label { font-size: 11px; opacity: 0.78; font-weight: 600; }
+
+    /* Quick Transfer & ATM Strip */
+    .action-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .action-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 10px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .action-pill:active { transform: scale(0.98); }
+    .action-pill span.ico { font-size: 16px; }
 
     /* Standard Surface Card */
     .card {
@@ -283,7 +308,7 @@
       cursor: pointer;
     }
 
-    /* Progress Bar (User Growth / Budget Bar) */
+    /* Progress Bar */
     .prog-track {
       width: 100%;
       height: 14px;
@@ -303,7 +328,7 @@
     .prog-fill.over { background: linear-gradient(90deg, #e11d48, #ff5c77); }
     .prog-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-soft); }
 
-    /* Vertical Bar Chart (Activity / Spending Over Time) */
+    /* Vertical Bar Chart */
     .vbars {
       display: flex;
       align-items: flex-end;
@@ -333,7 +358,7 @@
     .vbar-stick.hi { background: linear-gradient(180deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px rgba(0, 229, 153, 0.25); }
     .vbar-lbl { font-size: 10px; color: var(--text-soft); font-weight: 600; }
 
-    /* Quick Twin Cards (Udhaar + Budget like Cashback/Savings in ref) */
+    /* Quick Twin Cards */
     .twin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .quick-card {
       background: var(--surface);
@@ -359,7 +384,7 @@
     .quick-card b { display: block; font-size: 14px; margin-bottom: 3px; }
     .quick-card small { display: block; font-size: 11px; color: var(--text-soft); line-height: 1.35; }
 
-    /* Transactions List (All Transactions ref style) */
+    /* Transactions List */
     .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-wrap { position: relative; flex: 1; }
     .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-soft); }
@@ -385,7 +410,7 @@
     }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -452,10 +477,12 @@
       color: var(--blue);
     }
     .tag.cash { background: rgba(251, 191, 36, 0.14); color: var(--warning); }
+    .tag.atm { background: rgba(167, 139, 250, 0.16); color: var(--purple); }
     .tx-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .tx-amt { font-size: 15px; font-weight: 800; }
     .green { color: var(--accent); }
     .red { color: var(--danger); }
+    .blue { color: var(--blue); }
     .dots-btn {
       width: 28px;
       height: 32px;
@@ -467,7 +494,7 @@
       cursor: pointer;
     }
 
-    /* Budget Report Screen (Inspired by Image 2) */
+    /* Budget Report Screen */
     .tf-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -549,19 +576,61 @@
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 14px;
+      gap: 4px;
     }
+    .seg.three { grid-template-columns: repeat(3, 1fr); }
     .seg button {
-      padding: 10px;
+      padding: 10px 6px;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: var(--text-soft);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
     }
     .seg button.active.exp { background: rgba(255, 92, 119, 0.18); color: var(--danger); }
     .seg button.active.inc { background: rgba(0, 229, 153, 0.18); color: var(--accent); }
+    .seg button.active.trf { background: rgba(56, 189, 248, 0.2); color: var(--blue); }
+
+    /* Transfer Mode Selector Cards */
+    .trf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .trf-opt {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .trf-opt .big { font-size: 17px; }
+    .trf-opt.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .trf-hint {
+      font-size: 11.5px;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 9px 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
 
     .btn {
       width: 100%;
@@ -640,7 +709,7 @@
     .sheet {
       width: 100%;
       max-width: 520px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--bg-elev);
       border-top-left-radius: 26px;
@@ -698,7 +767,7 @@
       </svg>
     </div>
     <div class="splash-name">Fin<span>Ledger</span></div>
-    <div class="splash-tag">Personal Finance & Budget Analytics</div>
+    <div class="splash-tag">Personal Finance, ATM & Cloud Sync</div>
   </div>
 
   <div id="toast">Saved</div>
@@ -733,16 +802,16 @@
           <span>↗</span>
         </div>
         <div class="hero-body">
-          <div class="hero-sub">Current net balance</div>
+          <div class="hero-sub">Current net balance (Online + Cash)</div>
           <div class="hero-amt" id="homeBalance">₹0</div>
           <div class="hero-foot">
-            <span class="hero-sub" id="homeMonthSummary">Income ₹0 • Spent ₹0</span>
+            <span class="hero-sub" id="homeMonthSummary">In ₹0 • Out ₹0</span>
             <span class="pill-rate" id="homeSavingsPill">0% saved</span>
           </div>
         </div>
       </div>
 
-      <!-- Swipeable Account Cards -->
+      <!-- Account Cards -->
       <div class="cards-scroll">
         <div class="wallet-card upi">
           <div class="wc-top">
@@ -750,7 +819,7 @@
             <span>💳</span>
           </div>
           <div class="wc-amt" id="homeUpi">₹0</div>
-          <div class="wc-label">Digital Balance • GPay / PhonePe</div>
+          <div class="wc-label">Online Balance • GPay / PhonePe</div>
         </div>
         <div class="wallet-card cash">
           <div class="wc-top">
@@ -760,6 +829,18 @@
           <div class="wc-amt" id="homeCash">₹0</div>
           <div class="wc-label">Physical Cash in Hand</div>
         </div>
+      </div>
+
+      <!-- Quick Actions: Online <-> Cash & ATM -->
+      <div class="action-strip">
+        <button class="action-pill" onclick="openTxModal(null, 'transfer', 'upi_to_cash')">
+          <span class="ico">⇄</span>
+          <span>UPI ↔ Cash</span>
+        </button>
+        <button class="action-pill" onclick="openTxModal(null, 'transfer', 'atm')">
+          <span class="ico">🏧</span>
+          <span>ATM Withdraw</span>
+        </button>
       </div>
 
       <!-- Monthly Budget Progress Card -->
@@ -790,7 +871,7 @@
         <div class="vbars" id="homeWeeklyBars"></div>
       </div>
 
-      <!-- Quick Access Twin Cards (Udhaar + Cloud Backup) -->
+      <!-- Quick Access Twin Cards -->
       <div class="twin-grid">
         <button class="quick-card" onclick="switchTab('udhaar')">
           <div class="qc-ico">🤝</div>
@@ -822,7 +903,7 @@
       <div class="search-row">
         <div class="search-wrap">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search title, category, note, or UTR..." oninput="renderHistory()" />
+          <input type="text" id="searchInput" class="search-input" placeholder="Search title, ATM, note, or UTR..." oninput="renderHistory()" />
         </div>
       </div>
 
@@ -830,6 +911,8 @@
         <button class="pill active" onclick="setHistoryFilter('all', this)">All</button>
         <button class="pill" onclick="setHistoryFilter('income', this)">Income</button>
         <button class="pill" onclick="setHistoryFilter('expense', this)">Expense</button>
+        <button class="pill" onclick="setHistoryFilter('transfer', this)">Transfer</button>
+        <button class="pill" onclick="setHistoryFilter('atm', this)">ATM</button>
         <button class="pill" onclick="setHistoryFilter('UPI', this)">UPI</button>
         <button class="pill" onclick="setHistoryFilter('Cash', this)">Cash</button>
       </div>
@@ -936,7 +1019,7 @@
       <div class="tx-list" id="udhaarList"></div>
     </section>
 
-    <!-- ==================== VIEW 5: MORE (SETTINGS, CLOUD, BACKUP) ==================== -->
+    <!-- ==================== VIEW 5: MORE ==================== -->
     <section id="view-more" class="view">
       <div class="card-head" style="margin-bottom:12px;">
         <h2 style="font-size:20px;font-weight:800;">More & Backup</h2>
@@ -965,7 +1048,7 @@
           <div class="card-title">☁️ Free Cloud Sign-In (Firebase)</div>
         </div>
         <p style="font-size:12px;color:var(--text-soft);margin-bottom:12px;line-height:1.5;">
-          Sign in to auto-sync your transactions & Udhaar across devices on Firebase Free Plan.
+          Sign in to auto-sync your transactions, ATM logs & Udhaar across devices on Firebase Free Plan.
         </p>
 
         <div id="authOutBox">
@@ -1046,9 +1129,32 @@
         <button class="close-btn" onclick="closeTxModal()">✕</button>
       </div>
 
-      <div class="seg">
+      <!-- 3-Way Toggle: Expense | Income | Transfer / ATM -->
+      <div class="seg three">
         <button id="mBtnExp" class="active exp" onclick="setTxType('expense')">Expense</button>
         <button id="mBtnInc" onclick="setTxType('income')">Income</button>
+        <button id="mBtnTrf" onclick="setTxType('transfer')">Transfer / ATM</button>
+      </div>
+
+      <!-- Transfer / ATM Type Selector -->
+      <div id="transferSection" style="display:none;">
+        <div class="trf-grid">
+          <button type="button" id="trfUpiCash" class="trf-opt active" onclick="setTransferKind('upi_to_cash')">
+            <span class="big">📱→💵</span>
+            <span>UPI to Cash</span>
+          </button>
+          <button type="button" id="trfCashUpi" class="trf-opt" onclick="setTransferKind('cash_to_upi')">
+            <span class="big">💵→📱</span>
+            <span>Cash to UPI</span>
+          </button>
+          <button type="button" id="trfAtm" class="trf-opt" onclick="setTransferKind('atm')">
+            <span class="big">🏧</span>
+            <span>ATM Cash</span>
+          </button>
+        </div>
+        <div class="trf-hint" id="trfHint">
+          Online (UPI/Bank) se minus (-) aur Cash Wallet mein plus (+). Total balance same rahega.
+        </div>
       </div>
 
       <div class="field">
@@ -1057,40 +1163,66 @@
       </div>
 
       <div class="field">
-        <label>Title</label>
+        <label id="fTitleLabel">Title</label>
         <input type="text" id="fTitle" class="input" placeholder="e.g. Tea, Recharge, Salary, Bus" />
       </div>
 
-      <div class="btn-row">
-        <div class="field">
-          <label>Category</label>
-          <select id="fCategory">
-            <option value="Food">🍔 Food & Dining</option>
-            <option value="Travel">🚕 Transportation</option>
-            <option value="Shopping">🛍️ Shopping</option>
-            <option value="Bills">⚡ Bills & Recharge</option>
-            <option value="Study">📚 Study</option>
-            <option value="Health">💊 Health</option>
-            <option value="Salary">💰 Salary / Income</option>
-            <option value="Freelance">💼 Freelance / Bonus</option>
-            <option value="Other">✨ Other</option>
-          </select>
+      <!-- Normal Expense/Income Fields -->
+      <div id="normalFields">
+        <div class="btn-row">
+          <div class="field">
+            <label>Category</label>
+            <select id="fCategory">
+              <option value="Food">🍔 Food & Dining</option>
+              <option value="Travel">🚕 Transportation</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Bills">⚡ Bills & Recharge</option>
+              <option value="Study">📚 Study</option>
+              <option value="Health">💊 Health</option>
+              <option value="Salary">💰 Salary / Income</option>
+              <option value="Freelance">💼 Freelance / Bonus</option>
+              <option value="Other">✨ Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="fDate" class="input" />
+          </div>
         </div>
+
+        <div class="field">
+          <label>Payment Mode</label>
+          <div class="seg" style="margin-bottom:0;">
+            <button id="mModeCash" class="active inc" onclick="setPayMode('Cash')">💵 Cash</button>
+            <button id="mModeUpi" onclick="setPayMode('UPI')">📱 UPI / Bank</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transfer Date (shown when Transfer/ATM is active) -->
+      <div id="transferDateWrap" style="display:none;">
         <div class="field">
           <label>Date</label>
-          <input type="date" id="fDate" class="input" />
+          <input type="date" id="fTrfDate" class="input" />
         </div>
       </div>
 
-      <div class="field">
-        <label>Payment Mode</label>
-        <div class="seg" style="margin-bottom:0;">
-          <button id="mModeCash" class="active inc" onclick="setPayMode('Cash')">💵 Cash</button>
-          <button id="mModeUpi" onclick="setPayMode('UPI')">📱 UPI / Bank</button>
+      <!-- ATM Extra Fields -->
+      <div id="atmExtra" style="display:none;">
+        <div class="btn-row">
+          <div class="field">
+            <label>ATM / Bank Name</label>
+            <input type="text" id="fAtmName" class="input" placeholder="e.g. SBI ATM, HDFC" />
+          </div>
+          <div class="field">
+            <label>ATM Charge (₹ Optional)</label>
+            <input type="number" id="fAtmFee" class="input" placeholder="0" />
+          </div>
         </div>
       </div>
 
-      <div id="upiExtra" style="display:none;margin-top:12px;">
+      <!-- UPI Extra Fields -->
+      <div id="upiExtra" style="display:none;margin-top:10px;">
         <div class="btn-row">
           <div class="field">
             <label>UPI App</label>
@@ -1108,7 +1240,7 @@
         </div>
       </div>
 
-      <div class="field" style="margin-top:12px;">
+      <div class="field" style="margin-top:10px;">
         <label>Note (Optional)</label>
         <input type="text" id="fNote" class="input" placeholder="Short description..." />
       </div>
@@ -1123,9 +1255,9 @@
 
   <script>
     /* ============================================================
-       FIREBASE FREE CONFIG (Paste your Firebase Web Config here)
+       FIREBASE FREE CONFIG (Connected to your FinLedger Project)
        ============================================================ */
-     const FIREBASE_CONFIG = {
+    const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAigGeCNJSQED_MT7Qn6UzAykGWdQpdm8E",
       authDomain: "finledger-cd8bc.firebaseapp.com",
       projectId: "finledger-cd8bc",
@@ -1134,12 +1266,12 @@
       appId: "1:261581626499:web:d88890c27800c14a860fb6"
     };
 
-
     const STORAGE_KEY = "finledger_data_v1";
     const THEME_KEY = "finledger_theme";
     const ICONS = {
       Food: "🍔", Travel: "🚕", Shopping: "🛍️", Bills: "⚡",
-      Study: "📚", Health: "💊", Salary: "💰", Freelance: "💼", Other: "✨"
+      Study: "📚", Health: "💊", Salary: "💰", Freelance: "💼",
+      Other: "✨", Transfer: "⇄", ATM: "🏧"
     };
     const COLORS = ["#00e599", "#38bdf8", "#a78bfa", "#fbbf24", "#ff5c77", "#f472b6", "#34d399", "#94a3b8"];
 
@@ -1148,6 +1280,7 @@
     let reportTf = "month";
     let txType = "expense";
     let payMode = "Cash";
+    let transferKind = "upi_to_cash";
     let udhaarType = "receive";
     let editingId = null;
     let fbAuth = null, fbDb = null, fbMod = null, currentUser = null;
@@ -1224,22 +1357,31 @@
       }
     }
 
-    /* Add / Edit Transaction */
-    function openTxModal(tx = null) {
+    /* Add / Edit Transaction Modal */
+    function openTxModal(tx = null, presetType = null, presetTransferKind = null) {
       editingId = tx ? tx.id : null;
-      document.getElementById("txModalTitle").textContent = tx ? "Edit Transaction" : "Add Transaction";
+      document.getElementById("txModalTitle").textContent = tx ? "Edit Entry" : "Add Transaction";
       document.getElementById("editActions").style.display = tx ? "grid" : "none";
       document.getElementById("saveNewBtn").style.display = tx ? "none" : "block";
 
-      setTxType(tx ? tx.type : "expense");
-      setPayMode(tx ? tx.mode : "Cash");
+      const today = new Date().toISOString().split("T")[0];
+      const useType = tx ? tx.type : (presetType || "expense");
+      const useKind = (tx && tx.transferKind) ? tx.transferKind : (presetTransferKind || "upi_to_cash");
+
       document.getElementById("fAmount").value = tx ? tx.amount : "";
       document.getElementById("fTitle").value = tx ? tx.title : "";
-      document.getElementById("fCategory").value = tx ? tx.category : "Food";
-      document.getElementById("fDate").value = tx ? tx.date : new Date().toISOString().split("T")[0];
-      document.getElementById("fUpiApp").value = tx && tx.upiApp ? tx.upiApp : "GPay";
-      document.getElementById("fUtr").value = tx && tx.utr ? tx.utr : "";
-      document.getElementById("fNote").value = tx && tx.note ? tx.note : "";
+      document.getElementById("fCategory").value = (tx && tx.category) ? tx.category : "Food";
+      document.getElementById("fDate").value = tx ? tx.date : today;
+      document.getElementById("fTrfDate").value = tx ? tx.date : today;
+      document.getElementById("fUpiApp").value = (tx && tx.upiApp) ? tx.upiApp : "GPay";
+      document.getElementById("fUtr").value = (tx && tx.utr) ? tx.utr : "";
+      document.getElementById("fAtmName").value = (tx && tx.atmName) ? tx.atmName : "";
+      document.getElementById("fAtmFee").value = (tx && tx.atmFee) ? tx.atmFee : "";
+      document.getElementById("fNote").value = (tx && tx.note) ? tx.note : "";
+
+      setPayMode(tx && tx.mode ? tx.mode : "Cash");
+      setTransferKind(useKind);
+      setTxType(useType);
       document.getElementById("txModal").classList.add("open");
     }
 
@@ -1257,47 +1399,142 @@
       txType = t;
       document.getElementById("mBtnExp").className = t === "expense" ? "active exp" : "";
       document.getElementById("mBtnInc").className = t === "income" ? "active inc" : "";
+      document.getElementById("mBtnTrf").className = t === "transfer" ? "active trf" : "";
+
+      const isTrf = t === "transfer";
+      document.getElementById("transferSection").style.display = isTrf ? "block" : "none";
+      document.getElementById("normalFields").style.display = isTrf ? "none" : "block";
+      document.getElementById("transferDateWrap").style.display = isTrf ? "block" : "none";
+
+      if (isTrf) {
+        updateTransferFields();
+      } else {
+        document.getElementById("atmExtra").style.display = "none";
+        document.getElementById("upiExtra").style.display = payMode === "UPI" ? "block" : "none";
+        document.getElementById("fTitleLabel").textContent = "Title";
+        document.getElementById("fTitle").placeholder = "e.g. Tea, Recharge, Salary, Bus";
+      }
+    }
+
+    function setTransferKind(kind) {
+      transferKind = kind;
+      document.getElementById("trfUpiCash").classList.toggle("active", kind === "upi_to_cash");
+      document.getElementById("trfCashUpi").classList.toggle("active", kind === "cash_to_upi");
+      document.getElementById("trfAtm").classList.toggle("active", kind === "atm");
+      if (txType === "transfer") updateTransferFields();
+    }
+
+    function updateTransferFields() {
+      const hint = document.getElementById("trfHint");
+      const atmBox = document.getElementById("atmExtra");
+      const upiBox = document.getElementById("upiExtra");
+      const lbl = document.getElementById("fTitleLabel");
+      const inp = document.getElementById("fTitle");
+
+      if (transferKind === "upi_to_cash") {
+        hint.textContent = "📱 Online (UPI/Bank) se minus (-) aur 💵 Cash Wallet mein plus (+). Jaise ₹500 online dekar ₹500 cash lena.";
+        atmBox.style.display = "none";
+        upiBox.style.display = "block";
+        lbl.textContent = "Person / Reason (Optional)";
+        inp.placeholder = "e.g. Rahul ko UPI diya, Cash liya";
+      } else if (transferKind === "cash_to_upi") {
+        hint.textContent = "💵 Cash Wallet se minus (-) aur 📱 Online (UPI/Bank) mein plus (+). Jaise cash dekar UPI lena ya Bank deposit.";
+        atmBox.style.display = "none";
+        upiBox.style.display = "block";
+        lbl.textContent = "Person / Reason (Optional)";
+        inp.placeholder = "e.g. Cash deposit / Cash dekar UPI liya";
+      } else {
+        hint.textContent = "🏧 ATM Withdrawal: Bank/UPI se minus (-) aur 💵 Cash Wallet mein plus (+). Total balance same rahega.";
+        atmBox.style.display = "block";
+        upiBox.style.display = "none";
+        lbl.textContent = "Title (Optional)";
+        inp.placeholder = "e.g. ATM Cash Withdrawal";
+      }
     }
 
     function setPayMode(m) {
       payMode = m;
       document.getElementById("mModeCash").className = m === "Cash" ? "active inc" : "";
       document.getElementById("mModeUpi").className = m === "UPI" ? "active inc" : "";
-      document.getElementById("upiExtra").style.display = m === "UPI" ? "block" : "none";
+      if (txType !== "transfer") {
+        document.getElementById("upiExtra").style.display = m === "UPI" ? "block" : "none";
+      }
     }
 
     function saveTransaction() {
       const amount = parseFloat(document.getElementById("fAmount").value);
       if (!amount || amount <= 0) return toast("Please enter a valid amount");
-      const category = document.getElementById("fCategory").value;
-      const title = document.getElementById("fTitle").value.trim() || category;
-      const date = document.getElementById("fDate").value || new Date().toISOString().split("T")[0];
-      const upiApp = payMode === "UPI" ? document.getElementById("fUpiApp").value : "";
-      const utr = payMode === "UPI" ? document.getElementById("fUtr").value.trim() : "";
-      const note = document.getElementById("fNote").value.trim();
       const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      const note = document.getElementById("fNote").value.trim();
+
+      let entry;
+      if (txType === "transfer") {
+        const date = document.getElementById("fTrfDate").value || new Date().toISOString().split("T")[0];
+        const atmName = transferKind === "atm" ? document.getElementById("fAtmName").value.trim() : "";
+        const atmFee = transferKind === "atm" ? Math.max(0, parseFloat(document.getElementById("fAtmFee").value) || 0) : 0;
+        const upiApp = transferKind !== "atm" ? document.getElementById("fUpiApp").value : "";
+        const utr = transferKind !== "atm" ? document.getElementById("fUtr").value.trim() : "";
+
+        const defaultTitle = transferKind === "atm"
+          ? (atmName ? `ATM (${atmName})` : "ATM Withdrawal")
+          : (transferKind === "upi_to_cash" ? "UPI to Cash Exchange" : "Cash to UPI / Deposit");
+        const title = document.getElementById("fTitle").value.trim() || defaultTitle;
+
+        entry = {
+          id: editingId || Date.now(),
+          type: "transfer",
+          transferKind,
+          amount,
+          title,
+          category: transferKind === "atm" ? "ATM" : "Transfer",
+          date,
+          time: timeStr,
+          mode: transferKind === "atm" ? "ATM" : "Transfer",
+          upiApp,
+          utr,
+          atmName,
+          atmFee,
+          note
+        };
+      } else {
+        const category = document.getElementById("fCategory").value;
+        const title = document.getElementById("fTitle").value.trim() || category;
+        const date = document.getElementById("fDate").value || new Date().toISOString().split("T")[0];
+        const upiApp = payMode === "UPI" ? document.getElementById("fUpiApp").value : "";
+        const utr = payMode === "UPI" ? document.getElementById("fUtr").value.trim() : "";
+
+        entry = {
+          id: editingId || Date.now(),
+          type: txType,
+          amount,
+          title,
+          category,
+          date,
+          time: timeStr,
+          mode: payMode,
+          upiApp,
+          utr,
+          note
+        };
+      }
 
       if (editingId) {
-        state.transactions = state.transactions.map(t =>
-          t.id === editingId ? { ...t, type: txType, amount, title, category, date, mode: payMode, upiApp, utr, note } : t
-        );
-        toast("Transaction updated");
+        state.transactions = state.transactions.map(t => t.id === editingId ? { ...entry, time: t.time || timeStr } : t);
+        toast("Entry updated");
       } else {
-        state.transactions.unshift({
-          id: Date.now(), type: txType, amount, title, category, date, time: timeStr, mode: payMode, upiApp, utr, note
-        });
-        toast("Transaction saved");
+        state.transactions.unshift(entry);
+        toast(txType === "transfer" ? (transferKind === "atm" ? "ATM withdrawal saved" : "Transfer saved") : "Transaction saved");
       }
       saveState();
       closeTxModal();
     }
 
     function deleteEditingTx() {
-      if (!editingId || !confirm("Delete this transaction?")) return;
+      if (!editingId || !confirm("Delete this entry?")) return;
       state.transactions = state.transactions.filter(t => t.id !== editingId);
       saveState();
       closeTxModal();
-      toast("Transaction deleted");
+      toast("Entry deleted");
     }
 
     function formatDisplayDate(d, t) {
@@ -1311,6 +1548,39 @@
     function renderTxCards(list) {
       if (!list.length) return `<div class="empty">No transactions found. Tap <b>+</b> below to add one.</div>`;
       return list.map(t => {
+        if (t.type === "transfer") {
+          const isAtm = t.transferKind === "atm";
+          const dirLabel = isAtm
+            ? `ATM • Bank → Cash`
+            : (t.transferKind === "upi_to_cash" ? "UPI → Cash" : "Cash → UPI");
+          const tagCls = isAtm ? "tag atm" : "tag";
+          const extraBits = [];
+          if (t.upiApp) extraBits.push(escapeHtml(t.upiApp));
+          if (t.utr) extraBits.push("UTR " + escapeHtml(t.utr));
+          if (t.atmName) extraBits.push(escapeHtml(t.atmName));
+          if (Number(t.atmFee) > 0) extraBits.push("Fee " + fmt(t.atmFee));
+          if (t.note) extraBits.push(escapeHtml(t.note));
+
+          return `
+            <div class="tx-card" onclick="openEditById(${t.id})">
+              <div class="tx-left">
+                <div class="tx-ico">${isAtm ? "🏧" : "⇄"}</div>
+                <div class="tx-info">
+                  <div class="tx-name">${escapeHtml(t.title)}</div>
+                  <div class="tx-date">${formatDisplayDate(t.date, t.time)}</div>
+                  <div class="tx-note">
+                    <span class="${tagCls}">${dirLabel}</span>
+                    ${extraBits.length ? `<span>${extraBits.join(" • ")}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amt blue">${fmt(t.amount)}</div>
+                <button class="dots-btn" onclick="event.stopPropagation();openEditById(${t.id})" aria-label="Edit">⋮</button>
+              </div>
+            </div>`;
+        }
+
         const isInc = t.type === "income";
         const modeTag = t.mode === "UPI"
           ? `<span class="tag">${escapeHtml(t.upiApp || "UPI")}${t.utr ? " • " + escapeHtml(t.utr) : ""}</span>`
@@ -1344,10 +1614,24 @@
         if (t.type === "income") {
           inc += v;
           t.mode === "UPI" ? (upi += v) : (cash += v);
-        } else {
+        } else if (t.type === "expense") {
           exp += v;
           t.mode === "UPI" ? (upi -= v) : (cash -= v);
           if ((t.date || "").startsWith(ym)) monthExp += v;
+        } else if (t.type === "transfer") {
+          const fee = Number(t.atmFee) || 0;
+          if (t.transferKind === "cash_to_upi") {
+            cash -= v;
+            upi += v;
+          } else {
+            // upi_to_cash or atm
+            upi -= (v + fee);
+            cash += v;
+          }
+          if (fee > 0) {
+            exp += fee;
+            if ((t.date || "").startsWith(ym)) monthExp += fee;
+          }
         }
       });
 
@@ -1375,16 +1659,19 @@
       bar.style.width = usedPct + "%";
       bar.className = "prog-fill" + (monthExp > limit ? " over" : usedPct > 75 ? " warn" : "");
 
-      // Weekly 7-day bar chart
+      // Weekly 7-day bar chart (expenses + ATM fees only)
       const days = [];
       for (let i = 6; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
         const key = d.toISOString().split("T")[0];
         const lbl = d.toLocaleDateString("en-IN", { weekday: "short" }).slice(0, 3);
-        const sum = state.transactions
-          .filter(t => t.type === "expense" && t.date === key)
-          .reduce((a, b) => a + Number(b.amount || 0), 0);
+        const sum = state.transactions.reduce((acc, t) => {
+          if (t.date !== key) return acc;
+          if (t.type === "expense") return acc + Number(t.amount || 0);
+          if (t.type === "transfer" && Number(t.atmFee) > 0) return acc + Number(t.atmFee);
+          return acc;
+        }, 0);
         days.push({ lbl, sum });
       }
       renderVerticalBars("homeWeeklyBars", days);
@@ -1396,7 +1683,7 @@
       });
       document.getElementById("homeUdhaarMini").textContent = `Lena ${fmt(lena)} • Dena ${fmt(dena)}`;
 
-      document.getElementById("homeRecentList").innerHTML = renderTxCards(state.transactions.slice(0, 5));
+      document.getElementById("homeRecentList").innerHTML = renderTxCards(state.transactions.slice(0, 6));
     }
 
     function renderVerticalBars(elId, items) {
@@ -1428,10 +1715,12 @@
       const filtered = state.transactions.filter(t => {
         if (historyFilter === "income" && t.type !== "income") return false;
         if (historyFilter === "expense" && t.type !== "expense") return false;
-        if (historyFilter === "UPI" && t.mode !== "UPI") return false;
-        if (historyFilter === "Cash" && t.mode !== "Cash") return false;
+        if (historyFilter === "transfer" && t.type !== "transfer") return false;
+        if (historyFilter === "atm" && !(t.type === "transfer" && t.transferKind === "atm")) return false;
+        if (historyFilter === "UPI" && t.mode !== "UPI" && t.type !== "transfer") return false;
+        if (historyFilter === "Cash" && t.mode !== "Cash" && t.type !== "transfer") return false;
         if (!q) return true;
-        return [t.title, t.category, t.note, t.utr, t.upiApp].join(" ").toLowerCase().includes(q);
+        return [t.title, t.category, t.note, t.utr, t.upiApp, t.atmName, t.transferKind].join(" ").toLowerCase().includes(q);
       });
       document.getElementById("txCountTxt").textContent = `${filtered.length} entries`;
       document.getElementById("historyList").innerHTML = renderTxCards(filtered);
@@ -1459,10 +1748,15 @@
       const cats = {};
       list.forEach(t => {
         const v = Number(t.amount) || 0;
-        if (t.type === "income") inc += v;
-        else {
+        if (t.type === "income") {
+          inc += v;
+        } else if (t.type === "expense") {
           exp += v;
           cats[t.category] = (cats[t.category] || 0) + v;
+        } else if (t.type === "transfer" && Number(t.atmFee) > 0) {
+          const fee = Number(t.atmFee);
+          exp += fee;
+          cats["ATM Fee"] = (cats["ATM Fee"] || 0) + fee;
         }
       });
 
@@ -1484,9 +1778,11 @@
         noteEl.textContent = diff >= 0 ? `✓ ${fmt(diff)} under monthly budget` : `⚠ ${fmt(Math.abs(diff))} over monthly budget`;
         noteEl.style.color = diff >= 0 ? "var(--accent)" : "var(--danger)";
       } else {
-        noteEl.textContent = `Showing ${list.length} transactions for selected period`;
+        noteEl.textContent = `Showing ${list.length} records for selected period`;
         noteEl.style.color = "var(--text-soft)";
       }
+
+      const txSpend = t => t.type === "expense" ? Number(t.amount || 0) : (t.type === "transfer" ? Number(t.atmFee || 0) : 0);
 
       // Spending Over Time Bars
       const buckets = [];
@@ -1494,31 +1790,29 @@
         for (let i = 6; i >= 0; i--) {
           const d = new Date(); d.setDate(now.getDate() - i);
           const k = d.toISOString().split("T")[0];
-          const sum = list.filter(t => t.type === "expense" && t.date === k).reduce((a, b) => a + b.amount, 0);
+          const sum = list.filter(t => t.date === k).reduce((a, b) => a + txSpend(b), 0);
           buckets.push({ lbl: d.toLocaleDateString("en-IN", { day: "numeric" }), sum });
         }
       } else if (reportTf === "month") {
         for (let w = 0; w < 5; w++) {
           const d1 = w * 7 + 1, d2 = d1 + 6;
           const sum = list.filter(t => {
-            if (t.type !== "expense") return false;
             const day = parseInt((t.date || "").split("-")[2], 10);
             return day >= d1 && day <= d2;
-          }).reduce((a, b) => a + b.amount, 0);
+          }).reduce((a, b) => a + txSpend(b), 0);
           buckets.push({ lbl: `W${w + 1}`, sum });
         }
       } else {
-        const count = reportTf === "6m" ? 6 : 6;
-        for (let i = count - 1; i >= 0; i--) {
+        for (let i = 5; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
           const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-          const sum = state.transactions.filter(t => t.type === "expense" && (t.date || "").startsWith(ym)).reduce((a, b) => a + b.amount, 0);
+          const sum = state.transactions.filter(t => (t.date || "").startsWith(ym)).reduce((a, b) => a + txSpend(b), 0);
           buckets.push({ lbl: d.toLocaleDateString("en-IN", { month: "short" }), sum });
         }
       }
       renderVerticalBars("repTimeBars", buckets);
 
-      // Donut + Side Legend ("Where It Went")
+      // Donut + Side Legend
       const entries = Object.entries(cats).sort((a, b) => b[1] - a[1]);
       const donutArea = document.getElementById("repDonutArea");
       if (!entries.length) {

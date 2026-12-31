@@ -3225,8 +3225,7 @@
       try { await navigator.clipboard.writeText(txt); toast(tr("tCopied")); }
       catch (e) { document.getElementById("restoreBox").value = txt; toast(tr("tCopied")); }
     }
-
-    function restoreFromBox() {
+        function restoreFromBox() {
       try {
         const d = JSON.parse(document.getElementById("restoreBox").value.trim());
         if (!Array.isArray(d.transactions)) throw new Error("Invalid");
@@ -3237,7 +3236,157 @@
       } catch (e) { toast(tr("tInvalidJson")); }
     }
 
-    /* ==================== FIREBASE FREE AUTH & SYNC ==================== */
+    /* ==================== FIREBASE FREE AUTH & REAL-TIME SYNC ==================== */
+    const CLIENT_ID = "dev_" + Math.random().toString(36).slice(2, 10);
+    let unsubCloud = null;
+    let lastCloudUpdate = 0;
+
+    function listenToCloudBackup(userId) {
+      if (unsubCloud) {
+        unsubCloud();
+        unsubCloud = null;
+      }
+      if (!fbDb || !fbMod) return;
+
+      const backupRef = fbMod.doc(fbDb, "users", userId, "finledger", "backup");
+
+      unsubCloud = fbMod.onSnapshot(
+        backupRef,
+        (docSnap) => {
+          if (!docSnap.exists()) return;
+          const d = docSnap.data();
+
+          if (d.lastClientId === CLIENT_ID && d.updatedAt === lastCloudUpdate) return;
+
+          if (Array.isArray(d.transactions)) {
+            const isLiveUpdate = lastCloudUpdate > 0;
+            lastCloudUpdate = d.updatedAt || Date.now();
+            state = normalizeState(d);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            if (isLiveUpdate) toast(tr("tCloudSynced"));
+          }
+        },
+        (error) => {
+          console.error("Error listening to backup:", error);
+        }
+      );
+    }
+
+    async function initFirebase() {
+      if (!FIREBASE_CONFIG.apiKey) return;
+      try {
+        const [appM, authM, fsM] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js")
+        ]);
+        const app = appM.initializeApp(FIREBASE_CONFIG);
+        fbAuth = authM.getAuth(app);
+        fbDb = fsM.getFirestore(app);
+        fbMod = { ...authM, ...fsM };
+
+        fbMod.onAuthStateChanged(fbAuth, (user) => {
+          currentUser = user;
+          updateAuthUI();
+          if (user) {
+            listenToCloudBackup(user.uid);
+          } else {
+            if (unsubCloud) {
+              unsubCloud();
+              unsubCloud = null;
+            }
+            lastCloudUpdate = 0;
+          }
+        });
+      } catch (e) {
+        console.error("Firebase init error:", e);
+      }
+    }
+
+    function updateAuthUI() {
+      const chip = document.getElementById("syncChip");
+      const txt = document.getElementById("syncText");
+      if (currentUser) {
+        chip.classList.add("synced");
+        txt.textContent = tr("synced");
+        document.getElementById("authOutBox").style.display = "none";
+        document.getElementById("authInBox").style.display = "block";
+        document.getElementById("authUserLbl").textContent = currentUser.email;
+      } else {
+        chip.classList.remove("synced");
+        txt.textContent = FIREBASE_CONFIG.apiKey ? tr("signInShort") : tr("backupShort");
+        document.getElementById("authOutBox").style.display = "block";
+        document.getElementById("authInBox").style.display = "none";
+      }
+    }
+
+    async function fbSignUp() {
+      if (!fbAuth) return;
+      try {
+        await fbMod.createUserWithEmailAndPassword(fbAuth, document.getElementById("authEmail").value.trim(), document.getElementById("authPass").value.trim());
+        toast(tr("tAccCreated"));
+        syncCloud(false);
+      } catch (e) { toast(e.message.replace("Firebase: ", "")); }
+    }
+
+    async function fbSignIn() {
+      if (!fbAuth) return;
+      try {
+        await fbMod.signInWithEmailAndPassword(fbAuth, document.getElementById("authEmail").value.trim(), document.getElementById("authPass").value.trim());
+        toast(tr("tSignedIn"));
+      } catch (e) { toast(e.message.replace("Firebase: ", "")); }
+    }
+
+    async function fbSignOut() {
+      if (unsubCloud) {
+        unsubCloud();
+        unsubCloud = null;
+      }
+      lastCloudUpdate = 0;
+      if (fbAuth) await fbMod.signOut(fbAuth);
+      toast(tr("tSignedOut"));
+    }
+
+    async function syncCloud(notify) {
+      if (!currentUser || !fbDb) return;
+      try {
+        const nowTs = Date.now();
+        lastCloudUpdate = nowTs;
+        const payload = cleanForFirestore({
+          ...state,
+          updatedAt: nowTs,
+          lastClientId: CLIENT_ID
+        });
+        await fbMod.setDoc(
+          fbMod.doc(fbDb, "users", currentUser.uid, "finledger", "backup"),
+          payload
+        );
+        if (notify) toast(tr("tCloudSynced"));
+      } catch (e) {
+        if (notify) toast(tr("tSyncFail"));
+      }
+    }
+
+    async function restoreCloud(silent) {
+      if (!currentUser || !fbDb) return;
+      try {
+        const snap = await fbMod.getDoc(
+          fbMod.doc(fbDb, "users", currentUser.uid, "finledger", "backup")
+        );
+        if (snap.exists() && Array.isArray(snap.data().transactions)) {
+          const d = snap.data();
+          lastCloudUpdate = d.updatedAt || Date.now();
+          state = normalizeState(d);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          if (!silent) toast(tr("tRestored"));
+        }
+      } catch (e) {
+        if (!silent) toast(tr("tSyncFail"));
+      }
+    }
+
     async function initFirebase() {
       if (!FIREBASE_CONFIG.apiKey) return;
       try {
